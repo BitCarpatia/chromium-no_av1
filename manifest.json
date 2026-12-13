@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Chromium No AV1",
+  "version": "1.0.0",
+  "description": "Hides AV1 (av01) codec advertisement across Chromium-based browsers so sites negotiate hardware-friendly codecs like VP9 or H.264.",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["block_av1.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true
+    }
+  ]
+}
