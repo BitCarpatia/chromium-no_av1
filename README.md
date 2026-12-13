@@ -15,11 +15,27 @@ Older GPUs without hardware AV1 decode (e.g. Intel Kaby Lake / Coffee Lake iGPUs
 * `VideoDecoder.isConfigSupported` (WebCodecs)
 * `RTCRtpReceiver.getCapabilities` and `RTCRtpSender.getCapabilities` (WebRTC `video/AV1`)
 
-## Manual Installation (Unpacked)
+## Installation
 
-1. Open your browser's extensions page (`chrome://extensions` or `vivaldi://extensions`).
-2. Enable **Developer mode**.
-3. Click **Load unpacked** and select this folder.
+### Quick Install Script (Linux / macOS)
+
+```bash
+git clone https://github.com/BitCarpatia/chromium-no_av1.git
+cd chromium-no_av1
+chmod +x install.sh
+./install.sh
+```
+
+`install.sh` copies only `manifest.json` and `block_av1.js` into `~/.local/share/chromium-no_av1` (or `$XDG_DATA_HOME/chromium-no_av1`), copies the path to your clipboard if available, and prints the load step.
+
+*(Modern Chrome 137+ removed `--load-extension` and browsers block silent local sideloading, so one click via **Load unpacked** is required unless distributed via the Chrome Web Store.)*
+
+### Manual Installation (Any OS)
+
+1. Download/clone this repository (or unzip a release) and keep the folder on disk.
+2. Open your browser's extensions page (`vivaldi://extensions`, `chrome://extensions`, `brave://extensions`, or `edge://extensions`).
+3. Enable **Developer mode**.
+4. Click **Load unpacked** and select the folder containing `manifest.json`.
 
 *(Note: If you package this extension for the Chrome Web Store later, add `icons` PNG assets and reference them in `manifest.json`.)*
 
